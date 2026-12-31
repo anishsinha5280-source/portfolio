@@ -1,0 +1,40 @@
+:root {
+  /* Nocturnal Darkroom & Optical Contact Sheet Palette */
+  --ground-obsidian: #0b0c0e;
+  --ground-dusk: #19100c;
+  --ground-archive: #0d0e11;
+  --ground-mineral: #0c1217;
+
+  --surface-plate: #131518;
+  --surface-elevated: #191c21;
+  --surface-drawer: #101215;
+
+  --ink-bone: #efebe3;
+  --ink-silver: #b3b8c0;
+  --ink-pewter: #8c939e;
+
+  --accent-amber: #e2984a;
+  --accent-amber-soft: rgba(226, 152, 74, 0.16);
+  --accent-mineral: #6b9ab4;
+  --accent-mineral-soft: rgba(107, 154, 180, 0.14);
+
+  --rule-hairline: rgba(239, 235, 227, 0.13);
+  --rule-strong: rgba(239, 235, 227, 0.28);
+
+  /* Active dynamic ground modulated smoothly on scroll */
+  --stage-bg: var(--ground-obsidian);
+
+  /* Typography */
+  --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Container */
+  --edge: clamp(1.25rem, 4.2vw, 4.25rem);
+  --max-width: 1440px;
+  --nav-height: 4.5rem;
+
+  /* Optical Motion Curves */
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+}
