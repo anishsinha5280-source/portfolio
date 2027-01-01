@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { RESEARCH_ENTRIES, ROBO_REBELLION } from '../data/portfolio';
 import { assetUrl } from '../utils/asset';
+import { AtmosphereCanvas } from './AtmosphereCanvas';
 import { NetworkTopologyDiagram } from './Diagrams';
 
 export function ResearchAndConcepts() {
@@ -19,7 +20,7 @@ export function ResearchAndConcepts() {
           </div>
 
           <div className="research-header" style={{ marginTop: 'clamp(2rem, 4.5vw, 3.2rem)' }}>
-            <h2 id="research-heading" className="research-header__title" data-reveal-line>
+            <h2 id="research-heading" className="research-header__title" data-split-reveal>
               Active <em>Inquiry</em>
             </h2>
             <p className="research-header__lead">
@@ -54,6 +55,7 @@ export function ResearchAndConcepts() {
                         target="_blank"
                         rel="noreferrer"
                         className="inline-link"
+                        data-cursor="REPO ↗"
                       >
                         View repository <ArrowUpRight size={15} />
                       </a>
@@ -86,6 +88,7 @@ export function ResearchAndConcepts() {
               loading="lazy"
               data-concept-img
             />
+            <AtmosphereCanvas variant="mist" />
             <div className="concept-frame__veil" aria-hidden="true" />
           </div>
 
@@ -94,7 +97,7 @@ export function ResearchAndConcepts() {
               <div style={{ marginBottom: '0.8rem' }}>
                 <span className="stamp stamp--concept">{ROBO_REBELLION.maturityLabel}</span>
               </div>
-              <h2 id="concept-heading" className="concept-copy__title">
+              <h2 id="concept-heading" className="concept-copy__title" data-split-reveal>
                 Robo <em>Rebellion</em>
               </h2>
             </div>

@@ -16,7 +16,7 @@ export function ProfileAndColophon() {
               <span className="section-rule__meta">Profile &amp; Craft</span>
               <span className="section-rule__meta">VIT · Whitehats Club</span>
             </div>
-            <h2 id="profile-heading" className="profile-title">
+            <h2 id="profile-heading" className="profile-title" data-split-reveal>
               Built in the <em>open</em>, verified by code.
             </h2>
             <p className="profile-bio">{OWNER.bio}</p>

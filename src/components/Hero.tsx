@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { NIGHTSHIFT, OWNER } from '../data/portfolio';
 import { assetUrl } from '../utils/asset';
+import { HeroCanvas } from './HeroCanvas';
+import { Magnetic } from './Magnetic';
 
 export function Hero() {
   return (
@@ -13,16 +15,30 @@ export function Hero() {
           data-hero-parallax
           fetchPriority="high"
         />
+        <HeroCanvas />
         <div className="hero__scrim" />
       </div>
 
-      <div className="hero__aperture-line" aria-hidden="true" data-hero-frame />
+      <div className="hero__aperture-line" aria-hidden="true" data-hero-frame>
+        <span className="hero__cross hero__cross--tl" />
+        <span className="hero__cross hero__cross--tr" />
+        <span className="hero__cross hero__cross--bl" />
+        <span className="hero__cross hero__cross--br" />
+      </div>
 
       <div className="shell hero__content">
         <div data-hero-copy>
           <h1 className="hero__title">
-            Anish Sinha
-            <span className="hero__title-accent">{OWNER.studioTitle}</span>
+            <span className="mask-line">
+              <span className="mask-line__inner" data-hero-line>
+                Anish Sinha
+              </span>
+            </span>
+            <span className="mask-line">
+              <span className="hero__title-accent mask-line__inner" data-hero-line>
+                {OWNER.studioTitle}
+              </span>
+            </span>
           </h1>
         </div>
 
@@ -32,24 +48,32 @@ export function Hero() {
             worlds, static analysis tools, relational engines, and controlled security studies.
           </p>
           <div className="hero__actions">
-            <a href="#nightshift" className="btn-primary">
-              Enter the work <ArrowDown size={16} strokeWidth={1.8} />
-            </a>
-            <a
-              href={NIGHTSHIFT.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-quiet"
-            >
-              Play NightShift <ArrowUpRight size={16} strokeWidth={1.7} />
-            </a>
+            <Magnetic>
+              <a href="#nightshift" className="btn-primary" data-cursor="ENTER">
+                Enter the work <ArrowDown size={16} strokeWidth={1.8} />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={NIGHTSHIFT.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-quiet"
+                data-cursor="PLAY ↗"
+              >
+                Play NightShift <ArrowUpRight size={16} strokeWidth={1.7} />
+              </a>
+            </Magnetic>
           </div>
         </div>
       </div>
 
       <div className="shell hero__bottom-strip tabular" data-hero-meta>
         <span>{OWNER.roleLine}</span>
-        <span>SHIPPED BUILDS · RESEARCH · CONCEPTS — 2026</span>
+        <span className="hero__scroll-cue">
+          <span className="hero__scroll-pulse" aria-hidden="true" />
+          SCROLL TO EXPLORE — 2026
+        </span>
       </div>
     </section>
   );

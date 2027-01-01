@@ -36,7 +36,7 @@ export function Manifesto() {
           id="manifesto-heading"
           className="manifesto__statement"
           style={{ marginTop: 'clamp(2.2rem, 5vw, 3.8rem)' }}
-          data-reveal-line
+          data-split-reveal
         >
           Engineering discipline meets <em>cinematic</em> restraint.
         </h2>

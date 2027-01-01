@@ -46,17 +46,19 @@ All numeric indices, route times, and plate counters apply `font-variant-numeric
   - Slide-over `ProjectDrawer` with accessible focus handling, `Escape` dismissal, and bespoke inline SVG `ProjectSchematic` flow diagrams.
   - Interactive `NetworkTopologyDiagram` (VLAN 10/20/30/40 + Gateway ACL + Wireshark verification).
 
-## Motion & Choreography (`src/App.tsx`)
+## Motion & Choreography (`src/App.tsx` + Overdrive Layer)
 
-Implemented with `gsap` + `ScrollTrigger` inside `gsap.matchMedia()`:
+Implemented with `lenis` smooth inertia scrolling synced to `gsap.ticker`, `gsap` + `ScrollTrigger` inside `gsap.matchMedia()`, and GPU-light Canvas 2D atmospheres:
 
-1. Top `2px` halogen-amber scroll-progress rail scaled via `scaleX`.
-2. Hero entrance timeline (`power4.out`) and subtle scroll-linked parallax drift on hero imagery and display masthead.
-3. Smooth chapter background-color temperature interpolation (`--stage-bg`).
-4. Desktop-only (`min-width: 1024px`) pinned **NightShift** widescreen aperture reveal cycling three verified story beats (`Open City`, `Five Runs`, `Rendering Pipeline`).
-5. Desktop-only pinned horizontal **Selected Builds** contact-sheet filmstrip translating 6 project plates with live `PLATE 01 / 06` counter and subtle inner-image parallax drift.
-6. Aperture clip-path reveal on the **Robo Rebellion** concept frame.
-7. Full `prefers-reduced-motion: reduce` fallback removing pins, transforms, and transitions while keeping every section visible.
+1. **Darkroom Exposure Preloader (`AtelierPreloader.tsx`)**: Crisp shutter-door intro (`000 → 100` exposure meter + parting vertical doors), skipped immediately under `prefers-reduced-motion`.
+2. **Hero Optical Canvas (`HeroCanvas.tsx`)**: Suspended tungsten dust motes with 3-plane parallax, cursor-reactive spotlight bloom, faint diagonal exposure beam, and masked line-by-line display reveal.
+3. **Custom Optical Reticle Cursor (`OpticalCursor.tsx`)**: Desktop fine-pointer crosshair ring (`gsap.quickTo` spring inertia) morphing into context labels (`ENTER`, `PLAY ↗`, `SLIDE`, `INSPECT`, `NODE`, `CLOSE`). Clears/updates cleanly on scroll.
+4. **Top Optical Scroll Rail & Ground Shifts**: Fixed `2px` amber scroll-progress bar and smooth chapter background temperature interpolation (`--stage-bg`).
+5. **Velocity-Reactive Kinetic Ticker (`KineticTicker.tsx`)**: Seamless horizontal studio ribbon accelerating and reversing subtly with scroll velocity.
+6. **NightShift Pinned Cinema Stage (`NightShiftStage.tsx`)**: `Morning` / `Dusk` / `Night` / `Split` (draggable keyboard-accessible exposure curtain), live atmospheric rain/bokeh `AtmosphereCanvas`, pointer-tracked 3D frame tilt with glass sheen, aperture reveal, and synchronized 3-beat storytelling.
+7. **Selected Builds Filmstrip (`ArchiveReel.tsx`)**: Desktop-only `100svh` pinned horizontal gallery with scroll-velocity `skewX` lean, active plate spotlight focus, glass hover sheen, and clickable bottom scrub rail (`01`..`06`).
+8. **Live VLAN Packets, Courtyard Mist & Drawer Curtain**: Animated SVG `<animateMotion>` packet flow inside `Diagrams.tsx`, drifting rain/mist `AtmosphereCanvas` aligned edge-to-edge over **Robo Rebellion**, magnetic button pull (`Magnetic.tsx`), and GSAP slide-in/out `ProjectDrawer`.
+9. **Reduced Motion**: Full `prefers-reduced-motion: reduce` fallback removing preloader, ambient loops, custom cursor, pins, and spatial transforms while keeping every section immediately visible and interactive.
 
 ## Browser Surface Craft
 
