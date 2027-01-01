@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { NIGHTSHIFT, OWNER } from '../data/portfolio';
 import { assetUrl } from '../utils/asset';
 import { HeroCanvas } from './HeroCanvas';
+import { InteractiveName } from './InteractiveName';
 import { Magnetic } from './Magnetic';
 
 export function Hero() {
@@ -28,29 +29,18 @@ export function Hero() {
 
       <div className="shell hero__content">
         <div data-hero-copy>
-          <h1 className="hero__title">
-            <span className="mask-line">
-              <span className="mask-line__inner" data-hero-line>
-                Anish Sinha
-              </span>
-            </span>
-            <span className="mask-line">
-              <span className="hero__title-accent mask-line__inner" data-hero-line>
-                {OWNER.studioTitle}
-              </span>
-            </span>
-          </h1>
+          <InteractiveName firstLine="Anish Sinha" accentLine={OWNER.studioTitle} />
         </div>
 
         <div className="hero__side" data-hero-side>
           <p className="hero__lead">
-            Developer, game creator, and cybersecurity researcher at VIT — crafting browser 3D
-            worlds, static analysis tools, relational engines, and controlled security studies.
+            Developer, game creator, and cybersecurity researcher at VIT — explore all 11 works
+            inside one interactive 3D deck, from NightShift to active security research.
           </p>
           <div className="hero__actions">
             <Magnetic>
-              <a href="#nightshift" className="btn-primary" data-cursor="ENTER">
-                Enter the work <ArrowDown size={16} strokeWidth={1.8} />
+              <a href="#work" className="btn-primary" data-cursor="EXPLORE">
+                Explore the deck <ArrowDown size={16} strokeWidth={1.8} />
               </a>
             </Magnetic>
             <Magnetic>
@@ -72,7 +62,7 @@ export function Hero() {
         <span>{OWNER.roleLine}</span>
         <span className="hero__scroll-cue">
           <span className="hero__scroll-pulse" aria-hidden="true" />
-          SCROLL TO EXPLORE — 2026
+          MOVE ACROSS NAME · SCROLL TO THE 3D DECK
         </span>
       </div>
     </section>

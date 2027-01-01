@@ -36,7 +36,7 @@ Visitors browse on desktop (full cinematic GSAP ScrollTrigger choreography, para
 
 ## Brand Commitments
 
-- Owner: **Anish Sinha** (`anishsinha5280-source`) — Computer Science & Engineering student at VIT, specializing in Cybersecurity; Junior Core Member of the Whitehats Club.
+- Owner: **Anish Sinha** (`anishsinha5280-source`) — Computer Science & Engineering student at VIT, specializing in Cybersecurity; Junior Core Member of the Whitehats Club; vibe coder.
 - Concept name pinned by brief: **Digital Atelier** (independent creative studio tone, avoiding generic developer templates and cliché cybersecurity aesthetics).
 - Verified motto from existing profile: "Build. Test. Understand. Improve."
 - Verified links: `https://github.com/anishsinha5280-source`, `https://www.linkedin.com/in/anish-sinha-cybersec/`.

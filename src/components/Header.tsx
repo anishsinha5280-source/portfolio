@@ -3,11 +3,9 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
 
 const NAV_LINKS = [
-  { href: '#nightshift', label: 'NightShift', num: '01' },
-  { href: '#work', label: 'Work', num: '02' },
-  { href: '#research', label: 'Research', num: '03' },
-  { href: '#profile', label: 'Profile', num: '04' },
-  { href: '#connect', label: 'Connect', num: '05' },
+  { href: '#work', label: 'Archive', num: '01' },
+  { href: '#profile', label: 'Profile', num: '02' },
+  { href: '#connect', label: 'Connect', num: '03' },
 ];
 
 export function Header() {
@@ -57,6 +55,15 @@ export function Header() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={OWNER.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="site-nav__link site-nav__link--gh"
+              data-cursor="GITHUB ↗"
+            >
+              GitHub <ArrowUpRight size={14} strokeWidth={1.7} />
+            </a>
           </nav>
 
           <button

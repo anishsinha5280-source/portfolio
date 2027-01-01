@@ -52,7 +52,8 @@ export function OpticalCursor() {
       }
     };
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
       lastX = e.clientX;
       lastY = e.clientY;
       if (!revealed) {
@@ -78,11 +79,11 @@ export function OpticalCursor() {
       revealed = false;
     };
 
-    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
     return () => {
-      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('mouseleave', onLeave);
     };

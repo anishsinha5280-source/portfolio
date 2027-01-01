@@ -64,7 +64,7 @@ export const OWNER = {
   studioTitle: 'Digital Atelier',
   roleLine: 'Computer Science & Engineering · VIT · Cybersecurity',
   motto: 'Build. Test. Understand. Improve.',
-  bio: 'Second-year Computer Science and Engineering student at VIT, specializing in Cybersecurity, and Junior Core Member of the Whitehats Club. My work crosses browser 3D graphics, static code analysis, transactional database design, game architecture, and controlled security research.',
+  bio: 'Second-year Computer Science and Engineering student at VIT, specializing in Cybersecurity, Junior Core Member of the Whitehats Club, and a vibe coder. My work crosses browser 3D graphics, static code analysis, transactional database design, game architecture, and controlled security research.',
   approach:
     'I learn by building working systems from first principles, testing them against real edge cases, and documenting what holds up and what remains unfinished.',
   githubUrl: 'https://github.com/anishsinha5280-source',
@@ -408,6 +408,297 @@ export const ROBO_REBELLION = {
   statusNote:
     'Intentionally listed under Concepts rather than Shipped Work — zero fabricated screenshots, release windows, or mechanics.',
 };
+
+export type DeckDiscipline = 'all' | 'games' | 'web-3d' | 'systems' | 'security' | 'research' | 'concept';
+
+export interface DeckItem {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  maturity: MaturityStage;
+  maturityLabel: string;
+  year: string;
+  disciplines: Exclude<DeckDiscipline, 'all'>[];
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  accentHex: string;
+  glowRgba: string;
+  summary: string;
+  architecture: string;
+  highlights: string[];
+  stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+  note?: string;
+  hasNightShiftLab?: boolean;
+  hasTopology?: boolean;
+  diagramType?: 'deadcode' | 'cyber-roi' | 'gridsync' | 'neon-rift' | 'campuspass' | 'moc2';
+}
+
+export const DECK_FILTERS: { id: DeckDiscipline; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'games', label: 'Games' },
+  { id: 'web-3d', label: '3D & Web' },
+  { id: 'systems', label: 'Systems' },
+  { id: 'security', label: 'Security' },
+  { id: 'research', label: 'Research' },
+  { id: 'concept', label: 'Concept' },
+];
+
+export const DECK_ITEMS: DeckItem[] = [
+  {
+    id: 'nightshift',
+    code: '001',
+    title: 'NightShift',
+    subtitle: 'Open-World 3D Driving Game',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['games', 'web-3d'],
+    tags: ['3D', 'Games'],
+    image: 'images/nightshift-vice-bay-mobile.jpg',
+    imageAlt: 'NightShift Vice Bay portrait skyline at dusk with the Volterra GT sports coupe on wet asphalt',
+    accentHex: '#E07B4A',
+    glowRgba: 'rgba(214, 92, 62, 0.28)',
+    summary:
+      'Set across the coastal grid of Vice Bay — Free Roam plus five escalating checkpoint runs built with React, Vite, TypeScript, and Three.js WebGL 2.',
+    architecture: NIGHTSHIFT.lead,
+    highlights: NIGHTSHIFT.renderingNotes,
+    stack: NIGHTSHIFT.stack,
+    repoUrl: NIGHTSHIFT.repoUrl,
+    liveUrl: NIGHTSHIFT.liveUrl,
+    hasNightShiftLab: true,
+  },
+  {
+    id: 'deadcode',
+    code: '002',
+    title: 'DeadCode',
+    subtitle: 'Codebase Archaeologist',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['web-3d', 'systems'],
+    tags: ['3D', 'AST'],
+    image: 'images/plate-deadcode.jpg',
+    imageAlt: 'Smoked glass prisms and copper filaments arranged like a stratified architectural model on dark slate',
+    accentHex: '#D98C4E',
+    glowRgba: 'rgba(217, 140, 78, 0.24)',
+    summary:
+      'Browser-local static analyzer and 3D architecture visualizer exposing dead files, unused exports, and Tarjan SCC circular dependencies.',
+    architecture: SHIPPED_PROJECTS[0].architecture,
+    highlights: SHIPPED_PROJECTS[0].highlights,
+    stack: SHIPPED_PROJECTS[0].stack,
+    repoUrl: SHIPPED_PROJECTS[0].repoUrl,
+    diagramType: 'deadcode',
+  },
+  {
+    id: 'cyber-roi',
+    code: '003',
+    title: 'Cyber-ROI',
+    subtitle: 'Vulnerability Risk Prioritization',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['security', 'web-3d'],
+    tags: ['Security', 'Web'],
+    image: 'images/plate-cyber-roi.jpg',
+    imageAlt: 'Matte anodized calibration cylinders and two illuminated brass counterweights on a dark slate grid table',
+    accentHex: '#E2A64F',
+    glowRgba: 'rgba(226, 166, 79, 0.24)',
+    summary:
+      'Budget-aware vulnerability triage maximizing risk reduction per remediation hour across CVSS, EPSS, KEV, criticality, and exposure signals.',
+    architecture: SHIPPED_PROJECTS[1].architecture,
+    highlights: SHIPPED_PROJECTS[1].highlights,
+    stack: SHIPPED_PROJECTS[1].stack,
+    repoUrl: SHIPPED_PROJECTS[1].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[1].liveUrl,
+    diagramType: 'cyber-roi',
+  },
+  {
+    id: 'gridsync',
+    code: '004',
+    title: 'GridSync',
+    subtitle: 'EV Charging & Depot Engine',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['systems'],
+    tags: ['T-SQL', 'Systems'],
+    image: 'images/plate-gridsync.jpg',
+    imageAlt: 'Brutalist concrete commercial EV charging depot at twilight after rain with warm canopy light',
+    accentHex: '#6D9BB8',
+    glowRgba: 'rgba(92, 138, 174, 0.24)',
+    summary:
+      'Relational arbitration engine balancing substation grid capacity with commercial fleet departures — 13 T-SQL entities, 4 triggers, and 9 procedures.',
+    architecture: SHIPPED_PROJECTS[2].architecture,
+    highlights: SHIPPED_PROJECTS[2].highlights,
+    stack: SHIPPED_PROJECTS[2].stack,
+    repoUrl: SHIPPED_PROJECTS[2].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[2].liveUrl,
+    diagramType: 'gridsync',
+  },
+  {
+    id: 'neon-rift',
+    code: '005',
+    title: 'Neon Rift',
+    subtitle: 'Wave Survival Arena',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['games'],
+    tags: ['Godot 4', 'Canvas'],
+    image: 'images/plate-neon-rift.jpg',
+    imageAlt: 'Minimalist concrete room with an angled smoked-glass arcade display casting muted amber and cool slate light',
+    accentHex: '#E08E62',
+    glowRgba: 'rgba(218, 128, 86, 0.25)',
+    summary:
+      'Dual-target arcade survival in Godot 4 and React Canvas — 3 enemy archetypes, 7 prewarmed object pools (560 entities), and runtime PCM audio.',
+    architecture: SHIPPED_PROJECTS[3].architecture,
+    highlights: SHIPPED_PROJECTS[3].highlights,
+    stack: SHIPPED_PROJECTS[3].stack,
+    repoUrl: SHIPPED_PROJECTS[3].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[3].liveUrl,
+    diagramType: 'neon-rift',
+  },
+  {
+    id: 'campuspass',
+    code: '006',
+    title: 'CampusPass',
+    subtitle: 'Signed QR Event Ticketing',
+    maturity: 'shipped',
+    maturityLabel: 'Shipped',
+    year: '2026',
+    disciplines: ['systems', 'security'],
+    tags: ['Next.js', 'JWT'],
+    image: 'images/plate-campuspass.jpg',
+    imageAlt: 'Dark concrete university auditorium entrance archway sliced by a single beam of warm halogen light',
+    accentHex: '#E2984A',
+    glowRgba: 'rgba(226, 152, 74, 0.23)',
+    summary:
+      'Campus ticketing platform minting HS256 JWT QR passes with PostgreSQL transactional capacity enforcement and atomic one-entry gate scans.',
+    architecture: SHIPPED_PROJECTS[4].architecture,
+    highlights: SHIPPED_PROJECTS[4].highlights,
+    stack: SHIPPED_PROJECTS[4].stack,
+    repoUrl: SHIPPED_PROJECTS[4].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[4].liveUrl,
+    diagramType: 'campuspass',
+  },
+  {
+    id: 'moc2',
+    code: '007',
+    title: 'Hybrid Signature',
+    subtitle: 'Exact & Fuzzy Malware Matching',
+    maturity: 'academic',
+    maturityLabel: 'Academic Build',
+    year: '2026',
+    disciplines: ['security', 'research'],
+    tags: ['Security', 'Python'],
+    image: 'images/plate-moc2.jpg',
+    imageAlt: 'Macro view of layered dark silicon wafer fragments and milled aluminum plates under raking tungsten light',
+    accentHex: '#7A9CB2',
+    glowRgba: 'rgba(122, 156, 178, 0.22)',
+    summary:
+      'Two-tier detection engine pairing linear-time Aho-Corasick exact DFA scanning with Pigeonhole seed-and-extend fuzzy byte matching.',
+    architecture: SHIPPED_PROJECTS[5].architecture,
+    highlights: SHIPPED_PROJECTS[5].highlights,
+    stack: SHIPPED_PROJECTS[5].stack,
+    repoUrl: SHIPPED_PROJECTS[5].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[5].liveUrl,
+    note: SHIPPED_PROJECTS[5].note,
+    diagramType: 'moc2',
+  },
+  {
+    id: 'adaptive-network',
+    code: '008',
+    title: 'Adaptive Network',
+    subtitle: 'University Research Topology',
+    maturity: 'research',
+    maturityLabel: 'Architecture Study',
+    year: '2026',
+    disciplines: ['security', 'research'],
+    tags: ['VLAN', 'Research'],
+    image: 'images/plate-network.jpg',
+    imageAlt: 'Smoked-slate glass partitions routing steel-blue and warm amber optical fibers through one aluminum gateway prism',
+    accentHex: '#6B9AB4',
+    glowRgba: 'rgba(107, 154, 180, 0.24)',
+    summary:
+      'Context-aware campus network concept segmenting labs, faculty, students, and core servers across VLANs, ACLs, firewalls, and Wireshark audits.',
+    architecture: RESEARCH_ENTRIES[0].summary,
+    highlights: RESEARCH_ENTRIES[0].focus,
+    stack: RESEARCH_ENTRIES[0].topics,
+    note: RESEARCH_ENTRIES[0].evidenceNote,
+    hasTopology: true,
+  },
+  {
+    id: 'osint-research',
+    code: '009',
+    title: 'OSINT & Privacy',
+    subtitle: 'AI Correlation, Privacy & Law',
+    maturity: 'research',
+    maturityLabel: 'Research in Progress',
+    year: '2026',
+    disciplines: ['security', 'research'],
+    tags: ['OSINT', 'Privacy'],
+    image: 'images/plate-osint.jpg',
+    imageAlt: 'Translucent dark vellum glass sheets beneath a brass optical loupe on matte slate',
+    accentHex: '#B68F62',
+    glowRgba: 'rgba(182, 143, 98, 0.22)',
+    summary:
+      'Examining how AI-assisted collection and correlation of public information alters privacy exposure, profiling risks, and legal frameworks.',
+    architecture: RESEARCH_ENTRIES[1].summary,
+    highlights: RESEARCH_ENTRIES[1].focus,
+    stack: RESEARCH_ENTRIES[1].topics,
+    note: RESEARCH_ENTRIES[1].evidenceNote,
+  },
+  {
+    id: 'automated-pentesting',
+    code: '010',
+    title: 'Pentest IDP',
+    subtitle: 'LLM Agent Evaluation Framework',
+    maturity: 'research',
+    maturityLabel: 'Lab Fork',
+    year: '2026',
+    disciplines: ['security', 'research'],
+    tags: ['Python', 'Eval'],
+    image: 'images/plate-pentest.jpg',
+    imageAlt: 'Three sealed brushed-gunmetal steel test chambers inside a sunken dark basalt plinth with warm amber rim light',
+    accentHex: '#7A92A8',
+    glowRgba: 'rgba(122, 146, 168, 0.22)',
+    summary:
+      'Forked Python benchmark framework evaluating LLM-driven pentesting agents in isolated labs — 13 mock trials recorded; zero live trials claimed.',
+    architecture: RESEARCH_ENTRIES[2].summary,
+    highlights: RESEARCH_ENTRIES[2].focus,
+    stack: RESEARCH_ENTRIES[2].topics,
+    repoUrl: RESEARCH_ENTRIES[2].repoUrl,
+    note: RESEARCH_ENTRIES[2].evidenceNote,
+  },
+  {
+    id: 'robo-rebellion',
+    code: '011',
+    title: 'Robo Rebellion',
+    subtitle: 'RPG Game Concept',
+    maturity: 'concept',
+    maturityLabel: 'Early Concept',
+    year: 'Concept',
+    disciplines: ['games', 'concept'],
+    tags: ['RPG', 'Concept'],
+    image: 'images/plate-robo-rebellion.jpg',
+    imageAlt: 'Solitary weathered industrial bipedal robot standing in a misty brutalist concrete courtyard lit by one warm sodium lamp',
+    accentHex: '#92A9BA',
+    glowRgba: 'rgba(124, 152, 174, 0.24)',
+    summary:
+      'Early-stage RPG game concept inside the atelier notebook. No public repository, playable build, or locked gameplay specification exists yet.',
+    architecture: ROBO_REBELLION.summary,
+    highlights: [
+      'Intentionally separated from shipped games and active software builds',
+      'Zero fabricated screenshots, release windows, characters, or mechanics',
+    ],
+    stack: ['Concept Study', 'Pre-production'],
+    note: ROBO_REBELLION.statusNote,
+  },
+];
 
 export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {

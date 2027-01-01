@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { NIGHTSHIFT, OWNER, TOOLKIT_GROUPS } from '../data/portfolio';
+import { assetUrl } from '../utils/asset';
 
 export function ProfileAndColophon() {
   return (
@@ -10,7 +11,18 @@ export function ProfileAndColophon() {
         aria-labelledby="profile-heading"
         data-ground-stop="#0B0C0E"
       >
-        <div className="shell profile-grid">
+        <div className="profile-bg" aria-hidden="true">
+          <img
+            src={assetUrl('images/plate-profile.jpg')}
+            alt=""
+            className="profile-bg__img"
+            loading="lazy"
+            data-profile-parallax
+          />
+          <div className="profile-bg__scrim" />
+        </div>
+
+        <div className="shell profile-grid profile-content">
           <div data-reveal-block>
             <div className="section-rule" style={{ marginBottom: '2rem' }}>
               <span className="section-rule__meta">Profile &amp; Craft</span>
@@ -21,9 +33,8 @@ export function ProfileAndColophon() {
             </h2>
             <p className="profile-bio">{OWNER.bio}</p>
             <p className="profile-bio" style={{ marginTop: '1rem' }}>
-              Junior Core Member of the Whitehats Club. Focus areas span software engineering, 3D
-              browser graphics, relational database design, network security, and reproducible
-              evaluation of AI-assisted security tools.
+              Focus areas span software engineering, 3D browser graphics, relational database
+              design, network security, and reproducible evaluation of AI-assisted security tools.
             </p>
           </div>
 
@@ -81,10 +92,11 @@ export function ProfileAndColophon() {
 
           <div className="colophon__bar">
             <p className="colophon__credits">
-              {OWNER.name} — {OWNER.studioTitle}. {NIGHTSHIFT.creditsNote} Editorial photography
-              plates for the hero studio still-life, DeadCode, Cyber-ROI, GridSync, Neon Rift,
-              CampusPass, Hybrid Signature Engine, and Robo Rebellion are custom-generated visual
-              plates representing each work without fabricating live screenshots or unbuilt features.
+              {OWNER.name} — {OWNER.studioTitle}. {NIGHTSHIFT.creditsNote} Editorial studio plates
+              for the hero still-life, DeadCode, Cyber-ROI, GridSync, Neon Rift, CampusPass,
+              Hybrid Signature Engine, Adaptive Network, OSINT &amp; Privacy, Pentest IDP, and Robo
+              Rebellion are custom-generated visual plates representing each work without
+              fabricating live screenshots or unbuilt features.
             </p>
             <span className="tabular" style={{ whiteSpace: 'nowrap' }}>
               {OWNER.motto}
