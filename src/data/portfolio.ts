@@ -161,6 +161,7 @@ export const SHIPPED_PROJECTS: ProjectEntry[] = [
     ],
     stack: ['React 19', 'TypeScript', 'Three.js', 'React Three Fiber', 'GSAP', 'Acorn', 'Vitest'],
     repoUrl: 'https://github.com/anishsinha5280-source/DeadCode_Github_Visualiser',
+    liveUrl: 'https://anishsinha5280-source.github.io/DeadCode_Github_Visualiser/',
     diagramType: 'deadcode',
   },
   {
@@ -491,6 +492,7 @@ export const DECK_ITEMS: DeckItem[] = [
     highlights: SHIPPED_PROJECTS[0].highlights,
     stack: SHIPPED_PROJECTS[0].stack,
     repoUrl: SHIPPED_PROJECTS[0].repoUrl,
+    liveUrl: SHIPPED_PROJECTS[0].liveUrl,
     diagramType: 'deadcode',
   },
   {
